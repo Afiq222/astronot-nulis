@@ -74,6 +74,32 @@ Semua skrip punya uji diri: jalankan tanpa argumen (`python scripts/cek_pdf.py`)
 - Claude nggak bisa login ke portal kampus atau nembus situs yang memblokir unduhan otomatis; PDF rujukan kamu siapin sendiri.
 - Contoh kalimat dari Claude itu bahan. Tulis ulang pakai gayamu, dan baca sendiri sumber yang kamu kutip.
 
+## 🌍 Pakai di luar Claude Code
+
+Format skill ini (`SKILL.md` + `references/` + `scripts/`) adalah format **Agent Skills**, jadi nggak cuma jalan di Claude Code.
+
+### claude.ai dan aplikasi Claude Desktop
+
+1. Unduh repo ini: tombol **Code → Download ZIP**, atau zip folder hasil `git clone`. Pastikan di dalam zip ada satu folder yang berisi `SKILL.md`.
+2. Buka **Settings → Capabilities → Skills** (nama menunya bisa sedikit beda tergantung versi aplikasi), aktifkan eksekusi kode kalau diminta, lalu **unggah zip-nya**.
+3. Di percakapan baru, unggah berkas yang dibutuhkan, lalu ngobrol kayak biasa.
+
+⚠️ Alur kerja, gaya tulisan, dan telaah jalan. Tapi subagen (`agents/`) nggak dipakai, jadi telaah "pemeriksa kutipan" dan "pembimbing kritis" dikerjakan berurutan dalam satu percakapan. Naskah juga nggak dibangun dari folder laptopmu; unggah versi terbarunya tiap sesi dan simpan sendiri tiap versi baru.
+
+### ChatGPT, Gemini, dan asisten AI lain
+
+Mereka nggak membaca `SKILL.md` secara otomatis, tapi isinya tetap bisa dipakai:
+
+1. Bikin asisten khusus (Custom GPT di ChatGPT, Gem di Gemini, atau fitur serupa).
+2. Tempel isi `SKILL.md` (tanpa bagian `---` di paling atas) ke kolom instruksi.
+3. Unggah berkas di folder `references/` sebagai berkas pengetahuan.
+
+⚠️ Paling cocok sebagai panduan gaya tulisan dan alur telaah. Unggah juga isi `agents/pembimbing-kritis.md` dan `agents/pemeriksa-kutipan.md` sebagai berkas pengetahuan biar asistennya tahu cara menelaah.
+
+### Alat coding lain
+
+Beberapa alat coding berbasis AI selain Claude Code sudah mulai mendukung format `SKILL.md` yang sama. Cek dokumentasi alatmu soal letak folder skill-nya, lalu salin folder ini ke sana.
+
 ---
 
 ## 🚀 Seri astronot
