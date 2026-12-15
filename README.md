@@ -1,5 +1,7 @@
 # astronot-nulis 🚀✍️
 
+> 📦 Bagian dari kumpulan [**astronot**](https://github.com/Afiq222/astronot): 5 skill Claude Code buat pejuang skripsi, TA, dan tesis.
+
 Skill [Claude Code](https://docs.claude.com/en/docs/claude-code) buat **nulis dan revisi naskah akademik berbahasa Indonesia** (proposal TA, skripsi, tesis, laporan, artikel) secara bertahap per versi, tanpa kehilangan jejak.
 
 Skill ini lahir dari revisi proposal TA yang tembus puluhan versi. Polanya terbukti: ubah sedikit, bangun versi baru, periksa pakai dua penelaah, cek sendiri temuannya, laporkan, lalu kamu yang mutusin.
@@ -103,6 +105,8 @@ Beberapa alat coding berbasis AI selain Claude Code sudah mulai mendukung format
 ---
 
 ## 🚀 Seri astronot
+
+Semua skill ada di satu tempat: [**github.com/Afiq222/astronot**](https://github.com/Afiq222/astronot).
 
 | Skill | Buat apa |
 |---|---|
