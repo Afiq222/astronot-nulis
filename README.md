@@ -1,33 +1,91 @@
-# astronot-nulis
+# astronot-nulis 🚀✍️
 
-Skill Claude Code untuk menulis dan merevisi naskah akademik berbahasa Indonesia (proposal TA, skripsi, tesis, laporan) secara bertahap per versi: bangun versi, telaah dengan pemeriksa kutipan dan pembimbing kritis, verifikasi, laporkan, lalu putuskan.
+Skill [Claude Code](https://docs.claude.com/en/docs/claude-code) buat **nulis dan revisi naskah akademik berbahasa Indonesia** (proposal TA, skripsi, tesis, laporan, artikel) secara bertahap per versi, tanpa kehilangan jejak.
+
+Skill ini lahir dari revisi proposal TA yang tembus puluhan versi. Polanya terbukti: ubah sedikit, bangun versi baru, periksa pakai dua penelaah, cek sendiri temuannya, laporkan, lalu kamu yang mutusin.
+
+## Buat apa?
+
+- Revisi bolak-balik sama dosen tapi bingung versi mana yang terbaru dan apa yang udah berubah.
+- Takut ada kutipan yang meleset atau klaim yang kelewat berani.
+- Naskah mentok batas halaman dan tiap tambahan kalimat bikin luber.
+- Pengen Claude bantu, tapi **naskah tetap punyamu**: Claude nyusun, meriksa, dan ngejelasin, bukan ngambil alih keputusan.
+
+## Cara kerjanya
+
+```
+ masukan dosen / koreksimu
+          │
+          ▼
+ ┌─────────────────┐   kamu setuju?   ┌──────────────────┐
+ │ daftar perbaikan│ ───────────────▶ │ bangun versi N+1 │
+ └─────────────────┘                  └────────┬─────────┘
+          ▲                                    │ cek halaman, kalimat baru/lama
+          │                                    ▼
+ ┌─────────────────┐                  ┌──────────────────┐
+ │ verifikasi tiap │ ◀─────────────── │ telaah 2 peran:  │
+ │ temuan ke berkas│                  │ cek kutipan +    │
+ └─────────────────┘                  │ pembimbing kritis│
+                                      └──────────────────┘
+```
+
+1. **Berkas konteks proyek.** Di awal, Claude bikin (atau baca) berkas konteks: judul, pembimbing, aturan kampus, letak naskah dan PDF rujukan, keputusan yang udah final.
+2. **Satu versi = satu folder baru.** Versi lama nggak pernah diubah atau dihapus.
+3. **Perubahan diterapkan persis.** Kalau naskahmu berbasis teks (Markdown/LaTeX/dll.), `terapkan_edit.py` mengganti kalimat lama → baru dan menolak kalau kalimatnya nggak ketemu tepat sekali.
+4. **Cek hasil build.** `cek_pdf.py` ngecek jumlah halaman, kalimat baru ada, kalimat lama hilang, dan sisa penanda mentah.
+5. **Kepanjangan?** Ada aturan memadatkan yang aman: buang kalimat yang mengulang tabel, rapikan baris pendek, tapi jangan buang alasan sebuah angka atau kata pembatas kayak "hanya" dan "belum".
+6. **Telaah dua peran.** *Pemeriksa kutipan* mencocokkan tiap kalimat bersitasi dengan PDF-nya. *Pembimbing kritis* menelaah kayak dosen penguji. Keduanya bisa jalan paralel sebagai subagen.
+7. **Claude cek ulang temuan penelaah** sebelum dilaporin, karena penelaah juga bisa salah.
+8. **Laporan ke kamu**: putusan siap/belum, yang wajib vs saran (lengkap dengan kalimat pengganti dan dampak halamannya), pertanyaan sidang yang perlu dilatih, dan satu pertanyaan keputusan.
+
+## Contoh ngobrol
+
+- "Pakai astronot-nulis, bikinin berkas konteks proyekku."
+- "Ini masukan dosenku, elaborasikan dengan pendapatmu."
+- "Telaah naskahku versi 5."
+- "Bangun versi 6 dengan perbaikan itu."
+- "Naskahku 52 halaman, padatkan jadi 50 tanpa ngubah isi."
+
+## Isi repo
+
+| Berkas | Isi |
+|---|---|
+| `SKILL.md` | Alur utama dan prinsip kerja |
+| `references/siklus_versi.md` | Penamaan versi, pola edit, pemadatan halaman, dokumen teknis pendamping |
+| `references/gaya_tulisan.md` | Gaya akademik yang nggak "kerasa AI", aturan sitasi dan *preprint* |
+| `references/templat.md` | Berkas konteks, catatan versi, daftar perbaikan, prompt penelaah, pesan ke dosen |
+| `references/pelajaran.md` | Kesalahan yang pernah kejadian dan cara nyegahnya |
+| `agents/` | Subagen `pemeriksa-kutipan`, `pembimbing-kritis`, `penulis-akademik`, `cari-referensi` |
+| `scripts/` | `cek_pdf.py`, `terapkan_edit.py`, `stabilo_kutipan.py` |
 
 ## Pasang
 
-1. Salin folder `astronot-nulis` ke salah satu tempat ini:
-   - untuk semua proyek: `~/.claude/skills/astronot-nulis/` (Windows: `C:\Users\<nama>\.claude\skills\astronot-nulis\`);
-   - untuk satu proyek saja: `<folder-proyek>/.claude/skills/astronot-nulis/`.
-2. (Disarankan) salin isi folder `agents/` ke `<folder-proyek>/.claude/agents/`, lalu buka setiap berkas dan isi bagian bertanda `<!-- Sesuaikan: ... -->` (judul, folder naskah, folder rujukan, aturan kampus).
-3. Pasang pymupdf untuk skrip: `pip install pymupdf`.
-4. Buka Claude Code di folder proyek dan ketik `/astronot-nulis`, atau langsung minta misalnya "telaah naskahku versi 3" atau "bangun versi berikutnya".
+```
+git clone https://github.com/Afiq222/astronot-nulis "$HOME/.claude/skills/astronot-nulis"
+pip install pymupdf
+```
 
-## Mulai dari nol
+Opsional tapi disarankan: salin isi `agents/` ke `<folder-proyek>/.claude/agents/`, lalu isi bagian bertanda `<!-- Sesuaikan: ... -->`. Buka Claude Code di folder proyek dan ketik `/astronot-nulis`.
 
-Minta Claude: "pakai astronot-nulis, buatkan berkas konteks proyekku". Claude akan menanyakan judul, pembimbing, aturan kampus, letak naskah, dan letak PDF rujukan, lalu menyiapkan `CLAUDE.md` proyek.
+Semua skrip punya uji diri: jalankan tanpa argumen (`python scripts/cek_pdf.py`), atau `python scripts/stabilo_kutipan.py --uji`.
 
-## Isi
+## Batasan
 
-- `SKILL.md`: alur utama dan prinsip kerja.
-- `references/`: siklus versi dan pemadatan halaman, gaya tulisan, templat, pelajaran dari kesalahan.
-- `agents/`: definisi subagen pemeriksa-kutipan, pembimbing-kritis, penulis-akademik, cari-referensi.
-- `scripts/`: `cek_pdf.py` (cek halaman dan string), `terapkan_edit.py` (ganti teks persis, aman), `stabilo_kutipan.py` (stabilo kalimat sumber di salinan PDF).
+- Claude nggak bisa login ke portal kampus atau nembus situs yang memblokir unduhan otomatis; PDF rujukan kamu siapin sendiri.
+- Contoh kalimat dari Claude itu bahan. Tulis ulang pakai gayamu, dan baca sendiri sumber yang kamu kutip.
 
-Semua skrip bisa diuji dengan menjalankannya tanpa argumen (`python cek_pdf.py`, `python terapkan_edit.py`) atau `python stabilo_kutipan.py --uji`.
+---
 
-## Catatan
+## 🚀 Seri astronot
 
-Naskah tetap tanggung jawab penulis. Contoh kalimat dari Claude adalah bahan; tulis ulang dengan gayamu sendiri, dan baca sendiri sumber yang kamu kutip.
+| Skill | Buat apa |
+|---|---|
+| [astronot-nulis](https://github.com/Afiq222/astronot-nulis) | Nulis dan revisi naskah per versi, ditelaah dua "penelaah" |
+| [astronot-cekkutipan](https://github.com/Afiq222/astronot-cekkutipan) | Cek kutipan terhadap PDF sumber, stabilo buktinya |
+| [astronot-nyaripaper](https://github.com/Afiq222/astronot-nyaripaper) | Nyari dan nyatet pencarian literatur secara sistematis |
+| [astronot-latiansidang](https://github.com/Afiq222/astronot-latiansidang) | Latian sidang bareng Claude sebagai dosen penguji |
+| [astronot-beresinfolder](https://github.com/Afiq222/astronot-beresinfolder) | Beresin folder TA tanpa ngehapus apa pun |
 
 ## Lisensi
 
-MIT. Lihat berkas `LICENSE`.
+MIT. Bebas dipakai, diubah, dan dibagikan; lihat berkas `LICENSE`.
